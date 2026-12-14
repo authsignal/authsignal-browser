@@ -13,6 +13,8 @@ export type RegistrationOptsRequest = {
   displayName?: string;
   authenticatorAttachment?: AuthenticatorAttachment | null;
   useCookies?: boolean;
+  securePaymentConfirmation?: boolean;
+  instrumentDisplayName?: string;
 };
 
 export type RegistrationOptsResponse = {
@@ -23,11 +25,22 @@ export type RegistrationOptsResponse = {
 export type AuthenticationOptsRequest = {
   challengeId?: string;
   useCookies?: boolean;
+  securePaymentConfirmation?: boolean;
+};
+
+export type SecurePaymentTransaction = {
+  amount: string;
+  currency: string;
+  payeeName: string;
+  payeeOrigin?: string;
+  instrumentDisplayName?: string;
 };
 
 export type AuthenticationOptsResponse = {
   options: PublicKeyCredentialRequestOptionsJSON;
   challengeId?: string;
+  payment?: SecurePaymentTransaction;
+  paymentInstruments?: {credentialId: string; displayName: string}[];
 };
 
 export type AddAuthenticatorRequest = {

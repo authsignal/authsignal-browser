@@ -32,11 +32,15 @@ export class PasskeyApiClient {
     displayName,
     authenticatorAttachment,
     useCookies,
+    securePaymentConfirmation,
+    instrumentDisplayName,
   }: {token: string} & RegistrationOptsRequest): Promise<RegistrationOptsResponse | ErrorResponse> {
     const body: RegistrationOptsRequest = {
       username,
       displayName,
       ...(authenticatorAttachment !== undefined && {authenticatorAttachment}),
+      ...(securePaymentConfirmation && {securePaymentConfirmation}),
+      ...(instrumentDisplayName && {instrumentDisplayName}),
     };
 
     const url = useCookies
@@ -63,13 +67,14 @@ export class PasskeyApiClient {
     token,
     challengeId,
     useCookies,
+    securePaymentConfirmation,
   }: {
     token?: string;
   } & AuthenticationOptsRequest): Promise<AuthenticationOptsResponse | ErrorResponse> {
     const response = await fetch(`${this.baseUrl}/client/user-authenticators/passkey/authentication-options`, {
       method: "POST",
       headers: buildHeaders({token, tenantId: this.tenantId}),
-      body: JSON.stringify({challengeId}),
+      body: JSON.stringify({challengeId, ...(securePaymentConfirmation && {securePaymentConfirmation})}),
       credentials: useCookies ? "include" : "same-origin",
     });
 
