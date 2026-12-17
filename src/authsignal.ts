@@ -18,6 +18,7 @@ import {Email} from "./email";
 import {Sms} from "./sms";
 import {EmailMagicLink} from "./email-magic-link";
 import {SecurityKey} from "./security-key";
+import {SecurePayment} from "./secure-payment";
 import {QrCode} from "./qr-code";
 import {Push} from "./push";
 import {Whatsapp} from "./whatsapp";
@@ -41,6 +42,7 @@ export class Authsignal {
   emailML: EmailMagicLink;
   sms: Sms;
   securityKey: SecurityKey;
+  securePayment: SecurePayment;
   qrCode: QrCode;
   push: Push;
   whatsapp: Whatsapp;
@@ -90,6 +92,13 @@ export class Authsignal {
     this.emailML = new EmailMagicLink({tenantId, baseUrl, onTokenExpired, enableLogging: this.enableLogging});
     this.sms = new Sms({tenantId, baseUrl, onTokenExpired, enableLogging: this.enableLogging});
     this.securityKey = new SecurityKey({tenantId, baseUrl, onTokenExpired, enableLogging: this.enableLogging});
+    this.securePayment = new SecurePayment({
+      tenantId,
+      baseUrl,
+      anonymousId: this.anonymousId,
+      onTokenExpired,
+      enableLogging: this.enableLogging,
+    });
     this.qrCode = new QrCode({tenantId, baseUrl, enableLogging: this.enableLogging});
     this.push = new Push({tenantId, baseUrl, onTokenExpired, enableLogging: this.enableLogging});
     this.whatsapp = new Whatsapp({tenantId, baseUrl, onTokenExpired, enableLogging: this.enableLogging});
